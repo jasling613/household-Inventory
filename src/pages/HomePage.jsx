@@ -1017,8 +1017,8 @@ function HomePage() {
               }}
             >
               <Stack direction="row" spacing={1.5} alignItems="center" sx={{ flexShrink: 0 }}>
-                <Avatar
-                    src="/android-chrome-192x192.png"
+                  <Avatar
+                    src="/jl-home-logo-full-132.png"
                     alt="JL Home Logo"
                     variant="rounded"
                     sx={{ width: 44, height: 44, borderRadius: 2 }}
