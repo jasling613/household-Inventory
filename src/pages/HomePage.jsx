@@ -388,7 +388,7 @@ function HomePage() {
       if (sortBy === 'stockDesc') return b.projectedStock - a.projectedStock;
       const categoryOrder = categories.indexOf(a.type) - categories.indexOf(b.type);
       if (categoryOrder !== 0) return categoryOrder;
-      return a.name.localeCompare(b.name, 'zh-Hant');
+      return 0;
     });
   }, [items, searchText, selectedCategory, statusFilter, sortBy, categories]);
 
@@ -1058,12 +1058,6 @@ function HomePage() {
               }}
             >
               <Stack direction={{ xs: 'column', md: 'row' }} spacing={1.5}>
-                <TextField
-                  fullWidth
-                  label="搜尋物品名稱"
-                  value={searchText}
-                  onChange={(event) => setSearchText(event.target.value)}
-                />
                 <FormControl sx={{ minWidth: { md: 170 } }}>
                   <InputLabel id="status-filter-label">狀態</InputLabel>
                   <Select
@@ -1077,20 +1071,6 @@ function HomePage() {
                     <MenuItem value="lowStock">低存貨</MenuItem>
                     <MenuItem value="outOfStock">已用完</MenuItem>
                     <MenuItem value="expiring">30日內到期</MenuItem>
-                  </Select>
-                </FormControl>
-                <FormControl sx={{ minWidth: { md: 170 } }}>
-                  <InputLabel id="sort-label">排序</InputLabel>
-                  <Select
-                    labelId="sort-label"
-                    label="排序"
-                    value={sortBy}
-                    onChange={(event) => setSortBy(event.target.value)}
-                  >
-                    <MenuItem value="category">種類及名稱</MenuItem>
-                    <MenuItem value="expiry">最早到期</MenuItem>
-                    <MenuItem value="stockAsc">存貨少至多</MenuItem>
-                    <MenuItem value="stockDesc">存貨多至少</MenuItem>
                   </Select>
                 </FormControl>
               </Stack>
