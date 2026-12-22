@@ -19,3 +19,5 @@ yarn-error.log*
 # Editor directories and files
 .vscode
 .idea
+.vercel
+.env*

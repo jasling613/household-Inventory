@@ -1017,9 +1017,6 @@ function HomePage() {
                   <Typography variant="h5" fontWeight={850} noWrap>
                     家居庫存
                   </Typography>
-                  <Typography variant="body2" color="text.secondary" noWrap>
-                    先揀物品種類，再揀物品名稱
-                  </Typography>
                 </Box>
               </Stack>
 
@@ -1224,7 +1221,7 @@ function HomePage() {
 
         {/* Confirm pending deductions and new purchase batches. */}
         <Drawer anchor="bottom" open={reviewOpen} onClose={() => setReviewOpen(false)}>
-          <Box sx={{ width: 'min(760px, 100%)', mx: 'auto', p: 2, maxHeight: '90vh', overflowY: 'auto' }}>
+          <Box sx={{ width: 'min(760px, 100vw)', maxWidth: '100vw', boxSizing: 'border-box', overflowX: 'hidden', mx: 'auto', p: 2, maxHeight: '90vh', overflowY: 'auto' }}>
             <Stack direction="row" justifyContent="space-between" alignItems="flex-start">
               <Box>
                 <Typography variant="h6" fontWeight={850}>
@@ -1485,7 +1482,7 @@ function HomePage() {
           onClose={() => setBatchGoodsId(null)}
         >
           {selectedBatchItem && (
-            <Box sx={{ width: 'min(720px, 100%)', mx: 'auto', p: 2, maxHeight: '88vh', overflowY: 'auto' }}>
+            <Box sx={{ width: 'min(720px, 100vw)', maxWidth: '100vw', boxSizing: 'border-box', overflowX: 'hidden', mx: 'auto', p: 2, maxHeight: '88vh', overflowY: 'auto' }}>
               <Stack direction="row" justifyContent="space-between" alignItems="flex-start">
                 <Box>
                   <Typography variant="h6" fontWeight={850}>
@@ -1554,7 +1551,7 @@ function HomePage() {
 
         {/* Simple admin: images, new goods and purchase locations. */}
         <Drawer anchor="right" open={manageOpen} onClose={() => setManageOpen(false)}>
-          <Box sx={{ width: { xs: '100vw', sm: 520 }, p: 2, height: '100%', overflowY: 'auto' }}>
+          <Box sx={{ width: { xs: '100vw', sm: 520 }, maxWidth: '100vw', boxSizing: 'border-box', overflowX: 'hidden', p: 2, height: '100%', overflowY: 'auto' }}>
             <Stack direction="row" justifyContent="space-between" alignItems="flex-start">
               <Box>
                 <Typography variant="h6" fontWeight={850}>
@@ -1684,7 +1681,7 @@ function HomePage() {
           onClose={() => setEditingGoodsId(null)}
         >
           {editingGoods && (
-            <Box sx={{ width: 'min(620px, 100%)', mx: 'auto', p: 2 }}>
+            <Box sx={{ width: 'min(620px, 100vw)', maxWidth: '100vw', boxSizing: 'border-box', overflowX: 'hidden', mx: 'auto', p: 2, maxHeight: '90vh', overflowY: 'auto' }}>
               <Stack direction="row" justifyContent="space-between" alignItems="flex-start">
                 <Box>
                   <Typography variant="h6" fontWeight={850}>
@@ -1766,7 +1763,7 @@ function HomePage() {
         {/* Action log is loaded only when opened. */}
         <Drawer anchor="right" open={openLogDrawer} onClose={() => setOpenLogDrawer(false)}>
           <Box
-            sx={{ width: { xs: '100vw', sm: 380 }, p: 2, height: '100%', overflowY: 'auto' }}
+            sx={{ width: { xs: '100vw', sm: 380 }, maxWidth: '100vw', boxSizing: 'border-box', overflowX: 'hidden', p: 2, height: '100%', overflowY: 'auto' }}
             onScroll={(event) => {
               const element = event.currentTarget;
               const nearBottom =
