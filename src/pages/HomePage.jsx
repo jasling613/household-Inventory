@@ -1017,7 +1017,7 @@ function HomePage() {
               }}
             >
               <Stack direction="row" spacing={1.5} alignItems="center" sx={{ flexShrink: 0 }}>
-                <Avatar src="/favicon.png" alt="Logo" variant="square" sx={{ width: 40, height: 40 }} />
+                <Avatar src="/jl-home-logo.png" alt="JL Home Logo" variant="rounded" sx={{ width: 40, height: 40, borderRadius: 2 }} />
                     <Box>
                       <Typography variant="h5" fontWeight={850} sx={{ whiteSpace: 'nowrap' }}>
                         家居庫存
