@@ -951,7 +951,7 @@ function HomePage() {
                 {item.projectedStock}
               </Typography>
               <Typography variant="caption" color="primary" sx={{ minHeight: 16, display: 'block' }}>
-                {pendingText || `現有 ${item.stock}`}
+                {pendingText ? `現有 ${item.stock} · ${pendingText}` : '\u00a0'}
               </Typography>
             </Box>
             <Button
