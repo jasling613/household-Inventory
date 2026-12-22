@@ -1031,9 +1031,11 @@ function HomePage() {
                 >
                   查看紀錄
                 </Button>
-                <Button variant="outlined" color="secondary" onClick={() => setShowToBuyList(true)}>
-                  待買清單
-                </Button>
+{/* 待買清單暫時收起，日後需要時移除註解即可恢復。
+<Button variant="outlined" color="secondary" onClick={() => setShowToBuyList(true)}>
+  待買清單
+</Button>
+*/}
                 <Button variant="contained" onClick={() => setManageOpen(true)}>
                   ⚙ 管理
                 </Button>
