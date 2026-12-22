@@ -368,10 +368,15 @@ function HomePage() {
         return false;
       }
       if (statusFilter === 'outOfStock' && item.projectedStock > 0) return false;
-      if (statusFilter === 'expiring') {
-        const expiry = parseSheetDate(item.earliestExpiry);
-        if (!expiry || expiry.diff(today, 'day') > 30) return false;
-      }
+        if (statusFilter === 'expired') {
+          const expiry = parseSheetDate(item.earliestExpiry);
+          if (!expiry || expiry.diff(today, 'day') >= 0) return false;
+        }
+        if (statusFilter === 'expiring') {
+          const expiry = parseSheetDate(item.earliestExpiry);
+          const daysUntilExpiry = expiry?.diff(today, 'day');
+          if (!expiry || daysUntilExpiry < 0 || daysUntilExpiry > 30) return false;
+        }
       return true;
     });
 
@@ -1069,9 +1074,9 @@ function HomePage() {
                     onChange={(event) => setStatusFilter(event.target.value)}
                   >
                     <MenuItem value="all">全部狀態</MenuItem>
-                    <MenuItem value="inStock">有存貨</MenuItem>
                     <MenuItem value="lowStock">低存貨</MenuItem>
                     <MenuItem value="outOfStock">已用完</MenuItem>
+                    <MenuItem value="expired">已到期</MenuItem>
                     <MenuItem value="expiring">30日內到期</MenuItem>
                   </Select>
                 </FormControl>
