@@ -1016,16 +1016,16 @@ function HomePage() {
                 mb: 2,
               }}
             >
-              <Stack direction="row" spacing={1.5} alignItems="center" sx={{ minWidth: 0 }}>
+              <Stack direction="row" spacing={1.5} alignItems="center" sx={{ flexShrink: 0 }}>
                 <Avatar src="/favicon.png" alt="Logo" variant="square" sx={{ width: 40, height: 40 }} />
-                <Box sx={{ minWidth: 0 }}>
-                  <Typography variant="h5" fontWeight={850} noWrap>
-                    家居庫存
-                  </Typography>
-                </Box>
+                    <Box>
+                      <Typography variant="h5" fontWeight={850} sx={{ whiteSpace: 'nowrap' }}>
+                        家居庫存
+                      </Typography>
+                    </Box>
               </Stack>
 
-              <Stack direction="row" spacing={1} flexWrap="wrap" justifyContent="flex-end">
+              <Stack direction="row" spacing={1} flexWrap="wrap" justifyContent="flex-end" sx={{ flexShrink: 0 }}>
                 <Button
                   variant="outlined"
                   color="success"
